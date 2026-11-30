@@ -1,0 +1,39 @@
+---
+import type { Red } from "../data/redes";
+
+interface Props {
+  red: Red;
+  index: number;
+}
+
+const { red, index } = Astro.props;
+---
+
+<a
+  href={red.url}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`${red.nombre} (${red.usuario}), se abre en otra pestaña`}
+  class="card group reveal flex items-center gap-4 p-3 pr-4"
+  style={`--brand:${red.color}; --i:${index}`}
+>
+  <span
+    class="grid place-items-center size-12 shrink-0 rounded-xl bg-white shadow-sm ring-1 ring-black/5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+  >
+    <img src={red.icono} alt="" class="size-7 object-contain" loading="lazy" />
+  </span>
+  <span class="flex min-w-0 flex-col">
+    <span class="font-semibold leading-tight">{red.nombre}</span>
+    <span class="truncate text-sm text-neutral-500 dark:text-neutral-400">{red.usuario}</span>
+  </span>
+  <svg
+    class="ml-auto size-5 shrink-0 text-neutral-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[--brand]"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg
+  >
+</a>

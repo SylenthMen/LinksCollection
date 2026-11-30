@@ -1,0 +1,89 @@
+---
+import type { Recomendado } from "../data/recomendados";
+
+interface Props {
+  item: Recomendado;
+  index: number;
+}
+
+const { item, index } = Astro.props;
+---
+
+<article
+  class="card reveal group relative flex flex-col gap-3 p-4"
+  style={`--brand:#db2777; --i:${index}`}
+  data-categoria={item.categoria}
+>
+  <div class="flex items-start gap-3">
+    <span
+      class="grid place-items-center size-14 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-pink-100 to-purple-100 text-3xl ring-1 ring-black/5 dark:from-pink-500/20 dark:to-purple-500/20 dark:ring-white/10"
+    >
+      {
+        item.imagen ? (
+          <img src={item.imagen} alt="" class="size-full object-cover" loading="lazy" />
+        ) : (
+          <span aria-hidden="true">{item.emoji ?? "✨"}</span>
+        )
+      }
+    </span>
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <h3 class="font-semibold leading-tight">
+          {
+            item.url ? (
+              // El ::after hace que toda la tarjeta sea clicable
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                class="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
+              >
+                {item.titulo}
+              </a>
+            ) : (
+              item.titulo
+            )
+          }
+        </h3>
+        {
+          item.destacado && (
+            <span class="rounded-full bg-pink-600 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">
+              Favorito
+            </span>
+          )
+        }
+      </div>
+      <span class="text-xs font-medium uppercase tracking-wider text-pink-600 dark:text-pink-400">
+        {item.categoria}
+      </span>
+    </div>
+  </div>
+
+  <p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">{item.descripcion}</p>
+
+  <div class:list={["mt-auto flex items-center gap-2 pt-1", { hidden: !item.url && !item.codigo }]}>
+    {
+      item.codigo && (
+        <button
+          type="button"
+          class="copy-code relative z-10 inline-flex items-center gap-2 rounded-lg border border-dashed border-pink-500/60 px-3 py-1.5 font-mono text-sm transition-colors hover:bg-pink-500/10"
+          data-code={item.codigo}
+          aria-label={`Copiar código de descuento ${item.codigo}`}
+        >
+          <span>{item.codigo}</span>
+          <span class="copy-label font-sans text-xs text-neutral-500 dark:text-neutral-400">Copiar</span>
+        </button>
+      )
+    }
+    <span
+      class:list={[
+        "ml-auto inline-flex items-center gap-1 text-sm font-semibold text-pink-600 transition-transform duration-300 group-hover:translate-x-1 dark:text-pink-400",
+        { hidden: !item.url },
+      ]}
+      aria-hidden="true"
+    >
+      Ver
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </span>
+  </div>
+</article>

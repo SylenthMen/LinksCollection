@@ -1,49 +1,388 @@
 ---
 import Avatar from "../components/Avatar.astro";
-import Grids from "../components/Grids.astro";
 import Footer from "../components/Footer.astro";
+import RedCard from "../components/RedCard.astro";
+import RecomendadoCard from "../components/RecomendadoCard.astro";
+import { redes } from "../data/redes";
+import { recomendados } from "../data/recomendados";
+
+const descripcion =
+  "Todos mis enlaces en un solo lugar: redes sociales (Instagram, TikTok, YouTube, Twitch, Spotify…) y las páginas y productos que uso y recomiendo.";
+
+const recomendadosOrdenados = [...recomendados].sort(
+  (a, b) => Number(!!b.destacado) - Number(!!a.destacado),
+);
+const categorias = [...new Set(recomendados.map((r) => r.categoria))];
 ---
 
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
-    <meta property="og:title" content="sylenthmen | Redes sociales" />
-    <meta
-      property="og:description"
-      content="galeria de links para facil acceso, aqui podras encontrar todos mis links de mis distintas redes sociales, facebook, instagram, x, twitter, twitch, etc"
-    />
-    <meta property="og:image" content="/favicon.png" />
+    <meta name="theme-color" content="#111111" />
+    <title>sylenthmen | Links</title>
+    <meta name="description" content={descripcion} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="sylenthmen | Links" />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content="https://links.sylenthmen.site/favicon.png" />
     <meta property="og:url" content="https://links.sylenthmen.site" />
-    <meta
-      name="description"
-      content="galeria de links para facil acceso, aqui podras encontrar todos mis links de mis distintas redes sociales, facebook, instagram, x, twitter, twitch, etc"
-    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="sylenthmen | Links" />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content="https://links.sylenthmen.site/favicon.png" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="sylenthmen | Redes sociales" />
-    <meta
-      name="twitter:description"
-      content="galeria de links para facil acceso, aqui podras encontrar todos mis links de mis distintas redes sociales, facebook, instagram, x, twitter, twitch, etc"
-    />
-    <meta name="twitter:image" content="/favicon.png" />
-
-    <title>sylenthmen | Redes Sociales</title>
+    <!-- Aplica el tema antes de pintar para evitar el parpadeo -->
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem("theme");
+        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      })();
+    </script>
   </head>
-  <body class="bg-[#f4f3f3] text-black dark:bg-[#111] dark:text-white">
-    <div
-      class="absolute inset-0 -z-10 h-screen w-full bg-white dark:bg-[#111] bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]"
-    >
+
+  <body
+    class="min-h-screen bg-[#f4f3f3] text-neutral-900 antialiased transition-colors duration-300 dark:bg-[#111] dark:text-white"
+  >
+    <!-- Fondo: cuadrícula + brillo -->
+    <div class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
       <div
-        class="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_600px_at_50%_200px,#900C3F,transparent)]"
+        class="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:6rem_4rem] [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_60%,transparent_100%)] dark:bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)]"
+      >
+      </div>
+      <div
+        class="absolute left-1/2 top-0 h-[520px] w-[900px] max-w-[150vw] -translate-x-1/2 bg-[radial-gradient(closest-side,#f9a8d466,transparent)] dark:bg-[radial-gradient(closest-side,#900C3F99,transparent)]"
       >
       </div>
     </div>
-    <Avatar />
-    <h1 class="text-3xl text-center font-bold capitalize">@sylenthmen</h1>
-    <Grids />
+
+    <!-- Barra superior -->
+    <div class="mx-auto flex max-w-3xl justify-end gap-2 px-4 pt-4">
+      <button id="share" type="button" class="icon-btn" aria-label="Compartir esta página">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"></path></svg>
+      </button>
+      <button id="theme" type="button" class="icon-btn" aria-label="Cambiar tema claro/oscuro">
+        <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+        <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+    </div>
+
+    <main class="mx-auto max-w-3xl px-4">
+      <!-- Perfil -->
+      <header class="reveal flex flex-col items-center pt-2 text-center" style="--i:0">
+        <Avatar />
+        <h1 class="mt-5 text-3xl font-extrabold tracking-tight">@sylenthmen</h1>
+        <p class="mt-2 max-w-md text-neutral-600 dark:text-neutral-400">
+          Música, streams y contenido. Aquí están todas mis redes y lo que uso día a día.
+        </p>
+      </header>
+
+      <!-- Switch de vistas -->
+      <div class="mt-8 flex justify-center">
+        <div
+          role="tablist"
+          aria-label="Secciones"
+          class="relative grid grid-cols-2 rounded-full border border-black/10 bg-white/70 p-1 shadow-sm backdrop-blur dark:border-white/10 dark:bg-white/5"
+        >
+          <span
+            id="tab-indicator"
+            class="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-gradient-to-r from-pink-600 to-purple-600 shadow-lg shadow-pink-600/30 transition-transform duration-300 ease-out"
+            aria-hidden="true"
+          >
+          </span>
+          <button
+            role="tab"
+            id="tab-redes"
+            aria-controls="panel-redes"
+            aria-selected="true"
+            data-view="redes"
+            class="tab relative z-10 rounded-full px-6 py-2 text-sm font-semibold transition-colors"
+          >
+            Redes
+          </button>
+          <button
+            role="tab"
+            id="tab-recomendados"
+            aria-controls="panel-recomendados"
+            aria-selected="false"
+            tabindex="-1"
+            data-view="recomendados"
+            class="tab relative z-10 rounded-full px-6 py-2 text-sm font-semibold transition-colors"
+          >
+            Recomendados
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel: Redes -->
+      <section id="panel-redes" role="tabpanel" aria-labelledby="tab-redes" class="panel mt-8">
+        <div class="grid gap-3 sm:grid-cols-2">
+          {redes.map((red, i) => <RedCard red={red} index={i} />)}
+        </div>
+      </section>
+
+      <!-- Panel: Recomendados -->
+      <section
+        id="panel-recomendados"
+        role="tabpanel"
+        aria-labelledby="tab-recomendados"
+        class="panel mt-8"
+        hidden
+      >
+        <p class="mb-4 text-center text-sm text-neutral-600 dark:text-neutral-400">
+          Páginas y productos que uso y me funcionan. Algunos enlaces pueden ser de afiliado.
+        </p>
+
+        {
+          categorias.length > 1 && (
+            <div class="mb-6 flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrar por categoría">
+              <button type="button" class="chip" data-filter="todos" aria-pressed="true">
+                Todos
+              </button>
+              {categorias.map((c) => (
+                <button type="button" class="chip" data-filter={c} aria-pressed="false">
+                  {c}
+                </button>
+              ))}
+            </div>
+          )
+        }
+
+        <div id="reco-grid" class="grid gap-4 sm:grid-cols-2">
+          {recomendadosOrdenados.map((item, i) => <RecomendadoCard item={item} index={i} />)}
+        </div>
+      </section>
+    </main>
+
     <Footer />
+
+    <!-- Aviso flotante -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-neutral-900 px-4 py-2 text-sm font-medium text-white opacity-0 shadow-xl transition-all duration-300 dark:bg-white dark:text-neutral-900"
+    >
+    </div>
+
+    <style is:global>
+      .card {
+        position: relative;
+        border-radius: 1rem;
+        border: 1px solid rgb(0 0 0 / 0.08);
+        background: rgb(255 255 255 / 0.75);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+        transition:
+          transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .dark .card {
+        border-color: rgb(255 255 255 / 0.1);
+        background: rgb(255 255 255 / 0.04);
+      }
+      .card:hover,
+      .card:focus-within,
+      a.card:focus-visible {
+        transform: translateY(-3px);
+        border-color: var(--brand);
+        box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--brand) 60%, transparent);
+        outline: none;
+      }
+
+      .icon-btn {
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 9999px;
+        border: 1px solid rgb(0 0 0 / 0.1);
+        background: rgb(255 255 255 / 0.7);
+        backdrop-filter: blur(8px);
+        transition: transform 0.2s, background 0.2s;
+      }
+      .dark .icon-btn {
+        border-color: rgb(255 255 255 / 0.1);
+        background: rgb(255 255 255 / 0.05);
+      }
+      .icon-btn:hover {
+        transform: scale(1.08);
+      }
+
+      .tab[aria-selected="true"] {
+        color: #fff;
+      }
+      .tab[aria-selected="false"] {
+        color: rgb(115 115 115);
+      }
+      .tab[aria-selected="false"]:hover {
+        color: inherit;
+      }
+      [data-view-active="recomendados"] #tab-indicator {
+        transform: translateX(100%);
+      }
+
+      .chip {
+        border-radius: 9999px;
+        border: 1px solid rgb(0 0 0 / 0.1);
+        padding: 0.375rem 0.9rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+      .dark .chip {
+        border-color: rgb(255 255 255 / 0.15);
+      }
+      .chip[aria-pressed="true"] {
+        border-color: #db2777;
+        background: #db2777;
+        color: #fff;
+      }
+      .chip[aria-pressed="false"]:hover {
+        border-color: #db2777;
+      }
+
+      :focus-visible {
+        outline: 2px solid #db2777;
+        outline-offset: 2px;
+      }
+
+      /* Entrada escalonada */
+      .reveal {
+        animation: reveal 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation-delay: calc(var(--i, 0) * 45ms);
+      }
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+
+    <script>
+      // ---------- Tema ----------
+      document.getElementById("theme")?.addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#111111" : "#f4f3f3");
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      });
+
+      // ---------- Aviso ----------
+      const toast = document.getElementById("toast")!;
+      let toastTimer: number | undefined;
+      function showToast(msg: string) {
+        toast.textContent = msg;
+        toast.classList.remove("opacity-0", "translate-y-4");
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.add("opacity-0", "translate-y-4"), 1800);
+      }
+
+      // ---------- Compartir ----------
+      document.getElementById("share")?.addEventListener("click", async () => {
+        const data = { title: document.title, url: location.href };
+        if (navigator.share) {
+          try {
+            await navigator.share(data);
+          } catch {
+            /* cancelado */
+          }
+        } else {
+          await navigator.clipboard.writeText(location.href);
+          showToast("Enlace copiado");
+        }
+      });
+
+      // ---------- Switch Redes / Recomendados ----------
+      type View = "redes" | "recomendados";
+      const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+
+      function restartAnimations(panel: HTMLElement) {
+        panel.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
+          el.style.animation = "none";
+          void el.offsetWidth;
+          el.style.animation = "";
+        });
+      }
+
+      function setView(view: View, { updateHash = true, focus = false } = {}) {
+        document.body.dataset.viewActive = view;
+        for (const tab of tabs) {
+          const active = tab.dataset.view === view;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+          const panel = document.getElementById(tab.getAttribute("aria-controls")!)!;
+          panel.hidden = !active;
+          if (active) {
+            restartAnimations(panel);
+            if (focus) tab.focus();
+          }
+        }
+        if (updateHash) {
+          history.replaceState(null, "", view === "recomendados" ? "#recomendados" : location.pathname);
+        }
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => setView(tab.dataset.view as View));
+        tab.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+          setView(next.dataset.view as View, { focus: true });
+        });
+      });
+
+      // Permite compartir directamente links.sylenthmen.site/#recomendados
+      if (location.hash === "#recomendados") setView("recomendados", { updateHash: false });
+
+      // ---------- Filtros por categoría ----------
+      const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
+      const items = [...document.querySelectorAll<HTMLElement>("#reco-grid [data-categoria]")];
+      chips.forEach((chip) =>
+        chip.addEventListener("click", () => {
+          const filter = chip.dataset.filter;
+          chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+          let n = 0;
+          for (const item of items) {
+            const show = filter === "todos" || item.dataset.categoria === filter;
+            item.hidden = !show;
+            if (show) item.style.setProperty("--i", String(n++));
+          }
+          restartAnimations(document.getElementById("panel-recomendados")!);
+        }),
+      );
+
+      // ---------- Copiar código de descuento ----------
+      document.querySelectorAll<HTMLButtonElement>(".copy-code").forEach((btn) =>
+        btn.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(btn.dataset.code ?? "");
+          const label = btn.querySelector(".copy-label")!;
+          label.textContent = "¡Copiado!";
+          showToast(`Código ${btn.dataset.code} copiado`);
+          setTimeout(() => (label.textContent = "Copiar"), 1800);
+        }),
+      );
+    </script>
   </body>
 </html>

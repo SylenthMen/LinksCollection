@@ -1,15 +1,19 @@
-<footer class="bg-white dark:bg-black shadow-xl mb-0 border-t border-pink-600">
-  <div class="flex justify-between p-4">
-    <div class="">
-      <p>&copy;sylenthmen, 2024</p>
-    </div>
-    <div>
-      <p>
-        codigo fuente en <a
-          class="font-bold underline text-purple-600"
-          href="https://github.com/SylenthMen/LinksCollection">github</a
-        >
-      </p>
-    </div>
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-16 border-t border-black/10 dark:border-white/10">
+  <div
+    class="mx-auto flex max-w-3xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-neutral-500 sm:flex-row dark:text-neutral-400"
+  >
+    <p>&copy; sylenthmen, {year}</p>
+    <p>
+      Código fuente en <a
+        class="font-semibold text-pink-600 underline-offset-4 hover:underline dark:text-pink-400"
+        href="https://github.com/SylenthMen/LinksCollection"
+        target="_blank"
+        rel="noopener noreferrer">GitHub</a
+      >
+    </p>
   </div>
 </footer>
